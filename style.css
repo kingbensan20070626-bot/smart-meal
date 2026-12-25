@@ -1,0 +1,510 @@
+/* =====================================================================
+   스마트 밀 style.css  (김병준 · CSS 디자인)
+   - 정도경 님 HTML의 id/class 이름에 맞춰 작성
+   - HTML 안의 임시 <style>에 있던 가운데 정렬 규칙도 모두 포함 → 그 블록은 지워도 됨
+   ===================================================================== */
+
+/* ===== 0. 색상 변수 ===== */
+:root {
+  --primary: #2563eb;   --primary-soft: #eff6ff;
+  --orange: #ea580c; --orange-soft: #fff7ed;
+  --teal: #0d9488;   --teal-soft: #f0fdfa;
+  --navy: #0f172a;   --ink: #1e293b;   --sub: #64748b;
+  --line: #e2e8f0;   --bg: #f8fafc;
+  --red: #b91c1c;    --red-soft: #fee2e2;
+  --gold: #f59e0b;
+}
+
+/* ===== 1. 기본 설정 ===== */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }   /* hidden 속성이 항상 이기게 (아래 설명 참고) */
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.5;
+}
+h1, h2, h3 { margin: 0; }
+
+/* 버튼 기본 모양 (개별 버튼은 아래에서 색만 바꿈) */
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+button:hover { opacity: 0.85; }
+button:disabled { background: var(--line); color: var(--sub); cursor: not-allowed; opacity: 1; }
+
+/* 입력창 기본 모양 */
+input, select, textarea {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;                         /* 사이트와 같은 글꼴 */
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+@keyframes fadeUp {                      /* 화면이 바뀔 때 살짝 올라오며 나타남 */
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ===== 2. 공통 헤더 / 본문 틀 / 푸터 ===== */
+#site-header {
+  position: relative;                    /* 홈 버튼을 이 안에서 왼쪽에 놓기 위해 */
+  padding: 16px;
+  text-align: center;
+  background: #fff;
+  border-bottom: 4px solid var(--primary);
+}
+#header-left {                           /* 홈 버튼 + 설정 버튼 묶음 */
+  position: absolute; left: 16px; top: 50%;
+  transform: translateY(-50%);           /* 세로 가운데 */
+  display: flex; align-items: center; gap: 8px;
+}
+#btn-home, #btn-settings {
+  padding: 8px 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+#btn-settings { font-size: 18px; line-height: 1; }
+#site-logo { font-size: 1.5rem; color: var(--primary); }
+#site-main { max-width: 600px; margin: 0 auto; padding: 24px 16px; }
+
+.screen {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 20px; text-align: center;
+  animation: fadeUp 0.25s ease-out;
+}
+.screen h2 { font-size: 1.4rem; color: var(--navy); }
+.screen h2::after {                      /* 제목 밑 파란 막대 (HTML에 없어도 CSS가 그려 줌) */
+  content: ""; display: block;
+  width: 40px; height: 4px; margin: 8px auto 0;
+  border-radius: 999px; background: var(--primary);
+}
+
+#site-footer { margin-top: 24px; padding: 16px; text-align: center; border-top: 1px solid var(--line); }
+#footer-text { margin: 0; color: var(--sub); font-size: 0.85rem; }
+
+/* ===== 3. 로그인 화면 ===== */
+#screen-login { padding-top: 32px; }
+#login-logo { font-size: 2.4rem; color: var(--primary); }
+#login-desc { margin: 0; color: var(--sub); }
+#login-form {
+  display: flex; flex-direction: column; gap: 8px;
+  width: 100%; max-width: 340px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  text-align: left;
+}
+#login-form label { font-size: 0.9rem; font-weight: 700; }
+#login-form input { width: 100%; }
+#btn-login { margin-top: 8px; padding: 12px; }
+#login-error { margin: 0; color: var(--red); font-size: 0.85rem; }
+
+/* ===== 4. 메인 화면: 오늘의 학식 + 이동 버튼 ===== */
+#today-box { width: 100%; padding: 20px; background: var(--navy); border-radius: 16px; color: #fff; }
+#today-title { font-size: 1.3rem; }
+#today-date { margin: 4px 0 16px; color: #cbd5e1; }
+#today-card-list { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+.meal-card {
+  width: 100%; padding: 14px 16px;
+  background: #fff; color: var(--ink);
+  border-left: 8px solid var(--c, var(--primary));   /* 식사별 색 띠 */
+  border-radius: 10px;
+  text-align: left;
+}
+.meal-card h3 { color: var(--c, var(--primary)); }
+.meal-card p { margin: 4px 0 0; }
+#meal-breakfast { --c: var(--teal); }     /* 조식=청록, 중식=파랑, 석식=주황 */
+#meal-lunch     { --c: var(--primary); }
+#meal-dinner    { --c: var(--orange); }
+
+#main-button-list { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+#main-button-list > * { width: 100%; max-width: 380px; }
+#main-button-list button { padding: 16px; font-size: 1.05rem; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12); }
+#main-pass-row, #monthly-pass-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+#main-pass-row button { flex: 1; }        /* 남은 횟수가 나타나면 버튼이 알아서 줄어듦 */
+#btn-go-pass { background: var(--orange); }
+#btn-go-community { background: var(--teal); }
+/* 학교 홈페이지 바로가기 (버튼처럼 보이는 링크) */
+#btn-go-school {
+  display: block; padding: 16px; box-sizing: border-box;
+  background: var(--navy); color: #fff;
+  border-radius: 4px; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+  font-size: 1.05rem; font-weight: 700; text-align: center; text-decoration: none;
+  transition: opacity 0.15s;
+}
+#btn-go-school:hover { opacity: 0.85; }
+
+/* 남은 횟수 알약 (메인/월간 공통) */
+#main-pass-remain, #monthly-pass-remain {
+  flex: none; padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--orange-soft); color: var(--orange);
+  font-weight: 700;
+}
+
+/* ===== 5. 월간 식단표 ===== */
+#calendar-controls { display: flex; align-items: center; justify-content: center; gap: 16px; }
+#calendar-controls button { padding: 8px 14px; background: var(--primary-soft); color: var(--primary); }
+#calendar-month-label { min-width: 120px; font-size: 1.1rem; font-weight: 700; }
+
+#calendar-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 4px; }
+#calendar-table th { padding: 8px 0; }
+#cal-th-sun { color: var(--red); }        /* 일요일 빨강, 토요일 파랑 */
+#cal-th-sat { color: var(--primary); }
+#calendar-table td { height: 46px; padding: 0; }
+#calendar-table td button {               /* 날짜 칸 = 버튼 하나 */
+  width: 100%; height: 100%; min-height: 44px; padding: 0;
+  background: #fff; color: var(--ink);
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+#calendar-table td button:hover { background: var(--primary-soft); border-color: var(--primary); opacity: 1; }
+#calendar-table td:first-child button { color: var(--red); }
+#calendar-table td:last-child button { color: var(--primary); }
+#calendar-table td button.today { background: var(--primary); border-color: var(--primary); color: #fff; }  /* JS가 today를 붙이면 적용 */
+
+#day-detail {
+  width: 100%; padding: 16px 20px;
+  background: #fff;
+  border: 1px solid var(--line); border-left: 8px solid var(--primary);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  text-align: left;
+  animation: fadeUp 0.25s ease-out;
+}
+#day-detail-date { margin-bottom: 8px; color: var(--primary); }
+#day-detail-list { margin: 0 0 12px; padding: 0; list-style: none; }
+#day-detail-list li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+#day-detail-list li:last-child { border-bottom: none; }
+#btn-day-detail-close { background: var(--line); color: var(--ink); }
+#btn-buy-pass { background: var(--orange); }
+
+/* ===== 6. 정기권 패스 ===== */
+#pass-status-box {
+  width: 100%; max-width: 380px; padding: 20px;
+  background: var(--orange-soft);
+  border: 2px solid var(--orange); border-radius: 12px;
+}
+#pass-status-box p { margin: 4px 0; }
+#pass-status-text { font-weight: 700; color: var(--sub); }          /* 기본(미구매) 회색 */
+#pass-status-text.is-valid { color: var(--teal); }                  /* 이용 중 */
+#pass-status-text.is-expired { color: var(--red); }                 /* 만료 */
+#pass-remain-text { color: var(--orange); font-size: 1.6rem; font-weight: 700; }
+
+#pass-plan-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; width: 100%; }
+.plan-card {
+  position: relative;
+  flex: 1; min-width: 150px; max-width: 200px; padding: 20px 12px;
+  background: #fff;
+  border: 2px solid var(--line); border-radius: 12px;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.plan-card:hover { border-color: var(--orange); transform: translateY(-3px); }
+.plan-card h3 { font-size: 1.3rem; }
+.plan-card p { margin: 8px 0 12px; color: var(--sub); }
+.plan-card button { width: 100%; background: var(--orange); }
+#plan-20 { border-color: var(--orange); }
+#plan-20::before {                        /* 20회권에 "추천" 딱지 */
+  content: "추천";
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  padding: 2px 12px; border-radius: 999px;
+  background: var(--orange); color: #fff;
+  font-size: 0.75rem; font-weight: 700;
+}
+
+#onetouch-box { width: 100%; max-width: 380px; }
+#btn-onetouch-pass { width: 100%; padding: 20px; font-size: 1.2rem; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3); }
+#onetouch-result { margin: 12px 0 0; padding: 10px; border-radius: 8px; background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+
+/* ===== 7. 커뮤니티: 핫한 후기 / 랭킹 / 후기 작성 / 글 목록 ===== */
+#hot-box { width: 100%; padding: 16px 20px; background: var(--orange-soft); border: 2px solid var(--orange); border-radius: 12px; }
+#hot-title { margin-bottom: 8px; color: var(--orange); }
+#hot-list { margin: 0; padding-left: 22px; text-align: left; }
+#hot-list li { padding: 6px 0; border-bottom: 1px dashed #fdba74; }
+#hot-list li:last-child { border-bottom: none; }
+#hot-empty { margin: 0; color: var(--sub); }
+#hot-list:not(:empty) + #hot-empty { display: none; }
+
+#rating-stats, #community-box, #review-form {
+  width: 100%; max-width: none; padding: 16px 20px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+}
+#rating-stats-title, #community-list-title, #review-form-title { margin-bottom: 12px; }
+#rating-filter, #community-filter { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
+
+#rating-table { width: 100%; border-collapse: collapse; }
+#rating-table th { padding: 10px 6px; background: var(--primary-soft); color: var(--primary); font-size: 0.9rem; }
+#rating-table td { padding: 10px 6px; border-bottom: 1px solid var(--line); }
+#rating-table tbody tr:hover { background: var(--bg); }
+#rating-table td:nth-child(3) { color: var(--orange); font-weight: 700; }
+#rank-row-1 td:first-child { color: var(--gold); font-weight: 700; }   /* 1·2·3위 순위 숫자 색 */
+#rank-row-2 td:first-child { color: #94a3b8; font-weight: 700; }
+#rank-row-3 td:first-child { color: #b45309; font-weight: 700; }
+
+#review-form { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+#review-form label { font-size: 0.9rem; font-weight: 700; }
+#review-form select, #review-form textarea { width: 100%; }
+#review-text { resize: vertical; }
+#review-count { text-align: right; color: var(--sub); }
+#review-msg { margin: 0; color: var(--red); font-size: 0.85rem; }
+#btn-review-submit { padding: 12px; background: var(--teal); }
+
+#community-list { margin: 0; padding: 0; list-style: none; }
+.post-item {
+  margin-bottom: 10px; padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line); border-radius: 10px;
+  text-align: left;
+}
+.post-item p { margin: 0; }
+.post-item p:first-child { margin-bottom: 4px; color: var(--sub); font-size: 0.8rem; }   /* 작성자·시간 줄 */
+.post-item button {                       /* 공감 / 삭제 버튼 */
+  margin: 8px 6px 0 0; padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft); color: var(--primary);
+  font-size: 0.85rem;
+}
+.post-item button:disabled { background: var(--line); color: var(--sub); }
+.post-item button[id$="-delete"] { background: var(--red-soft); color: var(--red); }   /* id가 -delete로 끝나는 버튼 */
+#community-empty { color: var(--sub); }
+
+/* ===== 8. 모바일 (폭 600px 이하) ===== */
+@media (max-width: 600px) {
+  #site-main { padding: 16px 12px; }
+  #btn-home { padding: 6px 10px; font-size: 0.85rem; }
+  #calendar-table { border-spacing: 2px; }
+  #calendar-table td button { min-height: 38px; font-size: 0.85rem; }
+  .plan-card { max-width: none; }
+  #rating-table th, #rating-table td { font-size: 0.8rem; padding: 8px 2px; }
+}
+
+/* ===== 9. 설정 사이드바 (⚙️ 누르면 왼쪽에서 나타남) ===== */
+#sidebar-overlay {                       /* 사이드바 뒤의 어두운 막 */
+  position: fixed; inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  opacity: 0; visibility: hidden;        /* 평소엔 투명 + 클릭도 안 됨 */
+  transition: opacity 0.3s;
+  z-index: 99;
+}
+#sidebar-overlay.open { opacity: 1; visibility: visible; }   /* JS가 open을 붙이면 나타남 */
+
+#settings-sidebar {
+  position: fixed; top: 0; left: 0;
+  width: 280px; max-width: 85%; height: 100%;
+  padding: 20px 16px;
+  overflow-y: auto;                      /* 내용이 길면 사이드바 안에서만 스크롤 */
+  background: #fff;
+  transform: translateX(-100%);          /* 평소엔 화면 왼쪽 밖으로 숨김 */
+  visibility: hidden;
+  transition: transform 0.3s, visibility 0.3s;
+  z-index: 100;
+}
+#settings-sidebar.open {
+  transform: translateX(0);              /* 제자리로 슬라이드 */
+  visibility: visible;
+  box-shadow: 4px 0 16px rgba(15, 23, 42, 0.25);   /* 그림자는 열렸을 때만 */
+}
+
+#sidebar-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 12px; padding-bottom: 12px;
+  border-bottom: 2px solid var(--line);
+}
+#sidebar-head h2 { font-size: 1.2rem; color: var(--navy); }
+#btn-sidebar-close {
+  width: 32px; height: 32px; padding: 0;
+  border-radius: 50%;
+  background: var(--line); color: var(--ink);
+}
+#sidebar-user {
+  margin: 0 0 16px; padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--bg); color: var(--sub);
+  font-size: 0.85rem;
+}
+
+.side-menu-btn {                         /* 🔑 비밀번호 변경 같은 메뉴 버튼 */
+  display: block; width: 100%;
+  margin-bottom: 6px; padding: 12px;
+  background: var(--primary-soft); color: var(--primary);
+  text-align: left;
+}
+.side-menu-btn:hover { background: #dbeafe; opacity: 1; }
+.side-menu-btn[data-panel="panel-admin"] { background: #f1f5f9; color: var(--navy); }   /* 관리자는 남색 톤 */
+
+.side-panel {                            /* 펼쳐지는 입력 카드 */
+  display: flex; flex-direction: column; gap: 8px;
+  margin-bottom: 12px; padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line); border-radius: 10px;
+}
+.side-panel input, .side-panel button { width: 100%; }
+.side-panel small { color: var(--sub); }
+.side-msg { margin: 0; color: var(--red); font-size: 0.85rem; }   /* 오류는 빨강 */
+.side-msg.ok { color: var(--teal); }                              /* 성공은 청록 */
+
+#admin-area {
+  margin-top: 12px; padding: 14px;
+  background: var(--primary-soft);
+  border: 2px solid var(--primary); border-radius: 10px;
+}
+#admin-area p { margin: 8px 0 12px; font-size: 0.9rem; }
+#btn-admin-logout { width: 100%; background: var(--navy); }
+
+/* ===== 10. 아주 작은 화면 (폭 480px 이하): 홈·설정 버튼을 로고 위로 ===== */
+@media (max-width: 480px) {
+  #header-left {
+    position: static; transform: none;   /* 떠 있지 않고 일반 흐름으로 */
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+}
+
+/* =====================================================================
+   연암공대 사이트 느낌의 테마 (위 기본 규칙을 덮어씀)
+   - 흰 로고 띠 + 진한 자주색(크림슨) 포인트 + 옅은 회색 배경 + 각진 카드
+   ===================================================================== */
+:root {
+  --primary: #a50034;  --primary-soft: #fbeef2;      /* 포인트색: 연암 크림슨 */
+  --orange: #b45309; --orange-soft: #fef6e7;   /* 정기권: 따뜻한 갈색톤 */
+  --teal: #0f766e;  --teal-soft: #effaf8;
+  --navy: #2b2f36;  --ink: #23272f;  --sub: #6b7280;
+  --line: #dfe3e8;  --bg: #f2f3f5;
+  --red: #c81e1e;   --red-soft: #fde8e8;
+  --steel: #b4cbd5; --steel-soft: #e6eef2;     /* 연암 달력의 청회색 */
+}
+
+/* 전체 배경: 위쪽은 옅은 자주빛 → 회색, 위에 식사 아이콘 무늬 */
+body {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27220%27%20viewBox%3D%270%200%20220%20220%27%20fill%3D%27none%27%20stroke%3D%27%23a50034%27%20stroke-opacity%3D%270.09%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cg%20transform%3D%27translate%2838%2042%29%20rotate%28-12%29%27%3E%3Ccircle%20r%3D%2717%27/%3E%3Ccircle%20r%3D%279%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28152%2036%29%20rotate%2820%29%27%3E%3Cpath%20d%3D%27M-8%20-20v10a8%208%200%200%200%2016%200v-10M0%20-20v12M0%20-2v24%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28112%20124%29%27%3E%3Cpath%20d%3D%27M-16%200h32a16%2016%200%200%201%20-32%200zM-8%2021h16%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2840%20168%29%20rotate%28-25%29%27%3E%3Cellipse%20cy%3D%27-12%27%20rx%3D%277%27%20ry%3D%2710%27/%3E%3Cpath%20d%3D%27M0%20-2v26%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28182%20176%29%27%3E%3Cpolygon%20points%3D%270%2C-11%203%2C-3.5%2011%2C-3.5%204.8%2C1.5%207%2C9.5%200%2C5%20-7%2C9.5%20-4.8%2C1.5%20-11%2C-3.5%20-3%2C-3.5%27/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, #f4e4ea 0, #f2f3f5 380px);
+  background-repeat: repeat, no-repeat;
+}
+
+/* 맨 위 로고 띠 (모든 화면, 로그인 포함) */
+#top-banner {
+  padding: 10px 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+#top-banner-logo {
+  display: block; margin: 0 auto;
+  height: 48px; width: auto; max-width: 80%;
+  object-fit: contain;
+}
+
+/* 공통 헤더: 메뉴바처럼 자주색 바 */
+#site-header { padding: 12px 16px; background: var(--primary); border-bottom: 0; }
+#site-logo { font-size: 1.25rem; color: #fff; letter-spacing: 0.02em; }
+#btn-home, #btn-settings { background: rgba(255, 255, 255, 0.18); color: #fff; }
+
+/* 각진 모서리 (연암 사이트처럼) */
+button { border-radius: 4px; }
+input, select, textarea { border-radius: 4px; }
+#login-form, #today-box, #day-detail, #pass-status-box, .plan-card,
+#hot-box, #rating-stats, #community-box, #review-form { border-radius: 8px; }
+.meal-card, .post-item, #admin-area, .side-panel { border-radius: 6px; }
+
+/* 오늘의 학식 박스: 차콜 + 와인빛 */
+#today-box { background: linear-gradient(155deg, #2b2f36 0%, #3d1e2b 100%); }
+#today-date { color: #d5d9e0; }
+#today-title { color: #fff; }   /* 어두운 박스 위에서 제목이 안 보이던 문제 수정 */
+
+/* 달력: 토요일은 파랑 유지, 날짜 hover는 청회색 */
+#cal-th-sat, #calendar-table td:last-child button { color: #1d63d8; }
+#calendar-table td button:hover { background: var(--steel-soft); border-color: var(--steel); }
+#calendar-table td button.today,
+#calendar-table td:last-child button.today { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* 랭킹 표 머리: 연암 탭처럼 자주색 */
+#rating-table th { background: var(--primary); color: #fff; }
+
+/* 푸터: 짙은 회색 */
+#site-footer { margin-top: 32px; background: #2f3238; border-top: 0; }
+#footer-text { color: #b9bec7; }
+
+/* 결제 화면 */
+#checkout-summary, #checkout-form, #checkout-done { width: 100%; max-width: 380px; }
+#checkout-summary { padding: 20px; background: var(--orange-soft); border: 2px solid var(--orange); border-radius: 8px; }
+#checkout-plan-name { font-size: 1.4rem; color: var(--orange); }
+#checkout-plan-price { margin: 8px 0 4px; font-size: 1.1rem; font-weight: 700; }
+#checkout-after { margin: 0; color: var(--sub); }
+#checkout-form { display: flex; flex-direction: column; gap: 10px; }
+#checkout-method { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; }
+#checkout-method-title { margin-bottom: 8px; padding: 0; font-weight: 700; text-align: left; }
+.pay-option { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 6px; text-align: left; cursor: pointer; }
+.pay-option input { width: auto; padding: 0; accent-color: var(--primary); }
+.pay-option:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
+#btn-checkout-pay { margin-top: 6px; padding: 14px; font-size: 1.05rem; }
+#btn-checkout-cancel { background: var(--line); color: var(--ink); }
+#checkout-note { color: var(--sub); }
+#checkout-done { padding: 24px 20px; background: var(--teal-soft); border: 2px solid var(--teal); border-radius: 8px; }
+#checkout-done-title { color: var(--teal); }
+#checkout-done-text { margin: 8px 0 16px; }
+#btn-checkout-done { width: 100%; background: var(--teal); }
+
+@media (max-width: 480px) { #top-banner-logo { height: 40px; } }
+/* =====================================================================
+   정기권 QR (헤더 버튼 + 팝업 + 알림)
+   ===================================================================== */
+#btn-qr { padding: 8px 12px; background: #fff; color: var(--primary); }
+#btn-qr:hover { opacity: 1; background: var(--primary-soft); }
+@media (max-width: 700px) {               /* 폭이 좁으면 버튼들을 로고 위로 */
+  #header-left { position: static; transform: none; justify-content: center; margin-bottom: 8px; flex-wrap: wrap; }
+}
+
+#qr-modal { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; }
+#qr-modal-bg { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.6); }
+#qr-dialog {
+  position: relative; width: 100%; max-width: 340px; max-height: 100%; overflow-y: auto;
+  padding: 22px 20px 20px; background: #fff; border-radius: 8px; text-align: center;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.35); animation: fadeUp 0.2s ease-out;
+}
+#qr-dialog h2 { font-size: 1.25rem; color: var(--navy); }
+#btn-qr-close { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; padding: 0; border-radius: 50%; background: var(--line); color: var(--ink); }
+#qr-remain, #qr-done-remain { display: inline-block; margin: 10px 0 12px; padding: 4px 14px; border-radius: 999px; background: var(--orange-soft); color: var(--orange); font-weight: 700; }
+#qr-image { width: 220px; height: 220px; margin: 0 auto; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+#qr-image svg { display: block; width: 100%; height: 100%; }
+#qr-code-text { margin: 8px 0 0; color: var(--sub); font-size: 0.8rem; letter-spacing: 0.05em; }
+#qr-timer { margin: 10px 0 6px; font-weight: 700; color: var(--teal); }
+#qr-bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+#qr-bar-fill { height: 100%; width: 100%; background: var(--teal); transition: width 0.5s linear; }
+#qr-help { margin: 12px 0; color: var(--sub); font-size: 0.8rem; }
+#qr-dialog .qr-btn-row { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+#btn-qr-scan { background: var(--teal); padding: 12px; }
+#btn-qr-refresh, #btn-qr-rescan { background: var(--line); color: var(--ink); }
+#btn-qr-next, #btn-qr-buy { background: var(--primary); padding: 12px; }
+#qr-view-done .qr-check { font-size: 3.4rem; line-height: 1.2; }
+#qr-done-text { margin: 4px 0 8px; font-weight: 700; color: var(--teal); }
+#qr-view-empty p { margin: 14px 0; color: var(--sub); }
+
+#qr-toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 300;
+  max-width: 90%; padding: 14px 20px; border-radius: 8px;
+  color: #fff; font-weight: 700; text-align: center;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.3);
+  transform: translate(-50%, 30px); opacity: 0; pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+#qr-toast.show { opacity: 1; transform: translate(-50%, 0); }
+#qr-toast.ok { background: var(--teal); }
+#qr-toast.err { background: var(--red); }
+
+@media (prefers-reduced-motion: reduce) { .screen, #day-detail { animation: none; } }
