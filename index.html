@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 모바일/PC 화면 크기에 맞추는 뷰포트 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스마트 밀 - 연암공과대학교 스마트 학식</title>
+  <!-- 김병준 CSS (중앙 배치·사이드바 규칙 포함) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="app-body">
+
+  <!-- 맨 위 로고 띠: 모든 화면(로그인 포함)에서 항상 보임 -->
+  <div id="top-banner">
+    <img id="top-banner-logo" src="data:image/png;base64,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" alt="연암공과대학교 YONAM INSTITUTE OF TECHNOLOGY">
+  </div>
+
+
+  <!-- ===========================================================
+       0. 공통 헤더 (로그인 후에만 보임)
+       - 좌측 상단: 홈 버튼 / 중앙 상단: 스마트밀 로고
+       =========================================================== -->
+  <header id="site-header" hidden>
+    <div id="header-left">
+      <button type="button" id="btn-home">🏠 홈</button>
+      <!-- ⚙ 설정 버튼: 클릭하면 왼쪽에서 사이드바가 나타남 -->
+      <button type="button" id="btn-settings" aria-label="설정" title="설정">⚙️</button>
+      <!-- 정기권 QR 버튼: 누르면 QR 팝업이 열림 (QR을 스캔하면 정기권 1회 차감) -->
+      <button type="button" id="btn-qr" title="정기권 QR">📱 정기권 QR</button>
+    </div>
+    <h1 id="site-logo">스마트 밀</h1>
+  </header>
+
+
+  <!-- ===========================================================
+       설정 사이드바 (⚙ 클릭 시 열림)
+       비밀번호 변경 / 닉네임 변경 / 관리자 전용 로그인
+       =========================================================== -->
+  <div id="sidebar-overlay"></div>
+  <aside id="settings-sidebar" aria-hidden="true">
+    <div id="sidebar-head">
+      <h2>⚙️ 설정</h2>
+      <button type="button" id="btn-sidebar-close" aria-label="닫기">✕</button>
+    </div>
+    <p id="sidebar-user"></p>
+
+    <!-- 비밀번호 변경 -->
+    <button type="button" class="side-menu-btn" data-panel="panel-pw">🔑 비밀번호 변경</button>
+    <form id="panel-pw" class="side-panel" hidden>
+      <input type="password" id="pw-current" placeholder="현재 비밀번호" required>
+      <input type="password" id="pw-new" placeholder="새 비밀번호 (4자 이상)" required>
+      <input type="password" id="pw-new2" placeholder="새 비밀번호 확인" required>
+      <button type="submit">변경하기</button>
+      <p class="side-msg" id="pw-msg" hidden></p>
+    </form>
+
+    <!-- 닉네임 변경 -->
+    <button type="button" class="side-menu-btn" data-panel="panel-nick">📝 닉네임 변경</button>
+    <form id="panel-nick" class="side-panel" hidden>
+      <small id="nick-now"></small>
+      <input type="text" id="nick-new" placeholder="새 닉네임 (2~10자)" maxlength="10" required>
+      <button type="submit">변경하기</button>
+      <p class="side-msg" id="nick-msg" hidden></p>
+    </form>
+
+    <!-- 관리자 접근 전용 로그인 -->
+    <button type="button" class="side-menu-btn" data-panel="panel-admin">🛡️ 관리자 로그인</button>
+    <form id="panel-admin" class="side-panel" hidden>
+      <input type="text" id="admin-id" placeholder="관리자 아이디" required>
+      <input type="password" id="admin-pw" placeholder="관리자 비밀번호" required>
+      <button type="submit">관리자 로그인</button>
+      <p class="side-msg" id="admin-msg" hidden></p>
+    </form>
+    <div id="admin-area" hidden>
+      <strong>🛡️ 관리자 모드</strong>
+      <p>관리자로 로그인되었습니다.<br>(관리자 전용 기능은 여기에 추가)</p>
+      <button type="button" id="btn-admin-logout">관리자 로그아웃</button>
+    </div>
+  </aside>
+
+  <main id="site-main">
+
+    <!-- ===========================================================
+         1. 로그인 화면 (처음 시작 화면)
+         =========================================================== -->
+    <section id="screen-login" class="screen">
+      <h1 id="login-logo">스마트 밀</h1>
+      <p id="login-desc">연암공과대학교 스마트 학식 통합 솔루션</p>
+
+      <form id="login-form">
+        <label for="login-id">학번</label>
+        <input type="text" id="login-id" placeholder="학번을 입력하세요" required>
+
+        <label for="login-pw">비밀번호</label>
+        <input type="password" id="login-pw" placeholder="비밀번호를 입력하세요" required>
+
+        <button type="submit" id="btn-login">로그인</button>
+        <p id="login-error" hidden>학번과 비밀번호를 입력해주세요.</p>
+      </form>
+    </section>
+
+    <!-- ===========================================================
+         2. 메인 화면
+         위 → 아래: 로고(헤더) → 금일 조식/중식/석식 → 월간식단표 버튼
+                    → 정기권 패스 버튼 → 커뮤니티 버튼
+         =========================================================== -->
+    <section id="screen-main" class="screen" hidden>
+
+      <!-- 2-1. 금일 학식 메뉴 (중앙) -->
+      <div id="today-box">
+        <h2 id="today-title">오늘의 학식</h2>
+        <p id="today-date">0000-00-00 (요일)</p>
+
+        <div id="today-card-list">
+          <article class="meal-card" id="meal-breakfast">
+            <h3 id="meal-breakfast-title">조식</h3>
+            <p id="meal-breakfast-menu">메뉴 불러오는 중...</p>
+          </article>
+          <article class="meal-card" id="meal-lunch">
+            <h3 id="meal-lunch-title">중식</h3>
+            <p id="meal-lunch-menu">메뉴 불러오는 중...</p>
+          </article>
+          <article class="meal-card" id="meal-dinner">
+            <h3 id="meal-dinner-title">석식</h3>
+            <p id="meal-dinner-menu">메뉴 불러오는 중...</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 2-2. 이동 버튼들 (식단 바로 밑에 세로 배치) -->
+      <div id="main-button-list">
+        <button type="button" id="btn-go-monthly">📅 월간 식단표</button>
+
+        <!-- 정기권 패스 버튼 + 남은 횟수(구매 후에만 보임) -->
+        <div id="main-pass-row">
+          <button type="button" id="btn-go-pass">🎫 정기권 패스</button>
+          <small id="main-pass-remain" hidden>남은 횟수: 0회</small>
+        </div>
+
+        <button type="button" id="btn-go-community">💬 커뮤니티</button>
+
+        <!-- 학교 홈페이지로 이동 (새 탭에서 열림) -->
+        <a id="btn-go-school" href="https://www.yc.ac.kr" target="_blank" rel="noopener noreferrer">🏫 연암공대 홈페이지</a>
+      </div>
+    </section>
+
+    <!-- ===========================================================
+         3. 월간 식단표 화면
+         - 달력형식 / 날짜 클릭 시 당일 조식·중식·석식 표시
+         - 달력 밑에 정기권 패스 구매 버튼 + 남은 횟수
+         =========================================================== -->
+    <section id="screen-monthly" class="screen" hidden>
+      <h2 id="monthly-title">월간 식단표</h2>
+
+      <!-- 월 이동 -->
+      <div id="calendar-controls">
+        <button type="button" id="btn-prev-month">&lt; 이전 달</button>
+        <span id="calendar-month-label">0000년 0월</span>
+        <button type="button" id="btn-next-month">다음 달 &gt;</button>
+      </div>
+
+      <!-- 달력 (칸은 script가 채움. 칸 id: cal-w{주}-d{요일 0~6}) -->
+      <table id="calendar-table">
+        <thead id="calendar-head">
+          <tr>
+            <th id="cal-th-sun">일</th><th id="cal-th-mon">월</th>
+            <th id="cal-th-tue">화</th><th id="cal-th-wed">수</th>
+            <th id="cal-th-thu">목</th><th id="cal-th-fri">금</th>
+            <th id="cal-th-sat">토</th>
+          </tr>
+        </thead>
+        <tbody id="calendar-body">
+          <tr id="cal-week-1"><td id="cal-w1-d0"></td><td id="cal-w1-d1"></td><td id="cal-w1-d2"></td><td id="cal-w1-d3"></td><td id="cal-w1-d4"></td><td id="cal-w1-d5"></td><td id="cal-w1-d6"></td></tr>
+          <tr id="cal-week-2"><td id="cal-w2-d0"></td><td id="cal-w2-d1"></td><td id="cal-w2-d2"></td><td id="cal-w2-d3"></td><td id="cal-w2-d4"></td><td id="cal-w2-d5"></td><td id="cal-w2-d6"></td></tr>
+          <tr id="cal-week-3"><td id="cal-w3-d0"></td><td id="cal-w3-d1"></td><td id="cal-w3-d2"></td><td id="cal-w3-d3"></td><td id="cal-w3-d4"></td><td id="cal-w3-d5"></td><td id="cal-w3-d6"></td></tr>
+          <tr id="cal-week-4"><td id="cal-w4-d0"></td><td id="cal-w4-d1"></td><td id="cal-w4-d2"></td><td id="cal-w4-d3"></td><td id="cal-w4-d4"></td><td id="cal-w4-d5"></td><td id="cal-w4-d6"></td></tr>
+          <tr id="cal-week-5"><td id="cal-w5-d0"></td><td id="cal-w5-d1"></td><td id="cal-w5-d2"></td><td id="cal-w5-d3"></td><td id="cal-w5-d4"></td><td id="cal-w5-d5"></td><td id="cal-w5-d6"></td></tr>
+          <tr id="cal-week-6"><td id="cal-w6-d0"></td><td id="cal-w6-d1"></td><td id="cal-w6-d2"></td><td id="cal-w6-d3"></td><td id="cal-w6-d4"></td><td id="cal-w6-d5"></td><td id="cal-w6-d6"></td></tr>
+        </tbody>
+      </table>
+
+      <!-- 날짜 클릭 시 나타나는 당일 식단 -->
+      <div id="day-detail" hidden>
+        <h3 id="day-detail-date">0000-00-00</h3>
+        <ul id="day-detail-list">
+          <li id="day-detail-breakfast">조식: </li>
+          <li id="day-detail-lunch">중식: </li>
+          <li id="day-detail-dinner">석식: </li>
+        </ul>
+        <button type="button" id="btn-day-detail-close">닫기</button>
+      </div>
+
+      <!-- 달력 밑: 정기권 패스 구매 버튼 + 남은 횟수 -->
+      <div id="monthly-pass-row">
+        <button type="button" id="btn-buy-pass">🎫 정기권 패스 구매</button>
+        <small id="monthly-pass-remain" hidden>남은 횟수: 0회</small>
+      </div>
+    </section>
+
+    <!-- ===========================================================
+         4. 정기권 패스 화면 (구매 / 사용)
+         =========================================================== -->
+    <section id="screen-pass" class="screen" hidden>
+      <h2 id="pass-title">정기권 패스</h2>
+
+      <div id="pass-status-box">
+        <p id="pass-status-text">구독 상태: 미구매</p>
+        <p id="pass-remain-text">남은 횟수: 0회</p>
+      </div>
+
+      <div id="pass-plan-list">
+        <article class="plan-card" id="plan-10">
+          <h3 id="plan-10-title">10회권</h3>
+          <p id="plan-10-price">가격</p>
+          <button type="button" id="btn-plan-10">구매하기</button>
+        </article>
+        <article class="plan-card" id="plan-20">
+          <h3 id="plan-20-title">20회권</h3>
+          <p id="plan-20-price">가격</p>
+          <button type="button" id="btn-plan-20">구매하기</button>
+        </article>
+      </div>
+
+      <!-- 원터치 패스 사용 -->
+      <div id="onetouch-box">
+        <button type="button" id="btn-onetouch-pass">원터치 패스 사용</button>
+        <p id="onetouch-result" hidden>사용 완료! 남은 횟수가 1회 차감되었습니다.</p>
+      </div>
+    </section>
+
+    <!-- ===========================================================
+         4-1. 결제 화면 (정기권 '구매하기'를 누르면 이동)
+         결제하기를 눌러야 남은 횟수가 늘어남 (데모: 실제 결제는 없음)
+         =========================================================== -->
+    <section id="screen-checkout" class="screen" hidden>
+      <h2 id="checkout-title">결제하기</h2>
+
+      <div id="checkout-summary">
+        <h3 id="checkout-plan-name">10회권</h3>
+        <p id="checkout-plan-price">결제 금액: 0원</p>
+        <p id="checkout-after">결제 후 남은 횟수: 0회</p>
+      </div>
+
+      <form id="checkout-form">
+        <fieldset id="checkout-method">
+          <legend id="checkout-method-title">결제 수단</legend>
+          <label class="pay-option"><input type="radio" name="pay-method" value="card" checked> 💳 신용/체크카드</label>
+          <label class="pay-option"><input type="radio" name="pay-method" value="bank"> 🏦 계좌이체</label>
+          <label class="pay-option"><input type="radio" name="pay-method" value="easy"> 📱 간편결제</label>
+        </fieldset>
+        <button type="submit" id="btn-checkout-pay">결제하기</button>
+        <button type="button" id="btn-checkout-cancel">취소</button>
+        <small id="checkout-note">※ 데모 화면입니다. 실제 결제는 이뤄지지 않습니다.</small>
+      </form>
+
+      <div id="checkout-done" hidden>
+        <h3 id="checkout-done-title">✅ 결제가 완료되었습니다</h3>
+        <p id="checkout-done-text"></p>
+        <button type="button" id="btn-checkout-done">정기권 화면으로</button>
+      </div>
+    </section>
+
+    <!-- ===========================================================
+         5. 커뮤니티 화면
+         학우 평점 랭킹 / 후기 작성 / 커뮤니티 글 목록
+         =========================================================== -->
+    <section id="screen-community" class="screen" hidden>
+      <h2 id="community-title">커뮤니티</h2>
+
+      <!-- 5-0. 실시간 핫한 후기 TOP3 (공감 많은 순, 공감이 바뀌면 즉시 갱신) -->
+      <div id="hot-box">
+        <h3 id="hot-title">🔥 실시간 핫한 후기 TOP3</h3>
+        <ol id="hot-list"></ol>
+        <p id="hot-empty">아직 공감을 받은 후기가 없어요. 첫 공감을 눌러보세요!</p>
+      </div>
+
+      <!-- 5-1. 학우 평점 랭킹 -->
+      <div id="rating-stats">
+        <h3 id="rating-stats-title">학우 평점 랭킹</h3>
+        <div id="rating-filter">
+          <select id="rating-filter-meal">
+            <option value="all">전체</option>
+            <option value="breakfast">조식</option>
+            <option value="lunch">중식</option>
+            <option value="dinner">석식</option>
+          </select>
+          <select id="rating-sort">
+            <option value="high">평점 높은순</option>
+            <option value="low">평점 낮은순</option>
+          </select>
+        </div>
+        <table id="rating-table">
+          <thead>
+            <tr><th id="rank-th-no">순위</th><th id="rank-th-menu">메뉴</th><th id="rank-th-score">평균 평점</th><th id="rank-th-count">참여 수</th></tr>
+          </thead>
+          <!-- 행 id 규칙: rank-row-{순위} (script가 채움) -->
+          <tbody id="rating-table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- 5-2. 후기 작성 -->
+      <form id="review-form">
+        <h3 id="review-form-title">후기 작성</h3>
+        <label for="review-meal">식사</label>
+        <select id="review-meal">
+          <option value="조식">조식</option>
+          <option value="중식">중식</option>
+          <option value="석식">석식</option>
+        </select>
+        <label for="review-score">평점</label>
+        <select id="review-score">
+          <option value="5">★★★★★ 5점</option>
+          <option value="4">★★★★ 4점</option>
+          <option value="3">★★★ 3점</option>
+          <option value="2">★★ 2점</option>
+          <option value="1">★ 1점</option>
+        </select>
+        <label for="review-text">후기</label>
+        <textarea id="review-text" rows="3" maxlength="100" placeholder="한 줄 후기를 남겨주세요 (최대 100자)"></textarea>
+        <small id="review-count">0 / 100</small>
+        <p id="review-msg" hidden></p>
+        <button type="submit" id="btn-review-submit">등록</button>
+      </form>
+
+      <!-- 5-3. 커뮤니티 글 목록 (글 id 규칙: post-{번호}) -->
+      <div id="community-box">
+        <h3 id="community-list-title">학우 후기 / 게시글</h3>
+        <!-- 보기 옵션: 정렬 / 식사별 필터 -->
+        <div id="community-filter">
+          <select id="community-sort">
+            <option value="recent">최신순</option>
+            <option value="likes">공감순</option>
+          </select>
+          <select id="community-meal-filter">
+            <option value="all">전체</option>
+            <option value="조식">조식</option>
+            <option value="중식">중식</option>
+            <option value="석식">석식</option>
+          </select>
+        </div>
+        <ul id="community-list"></ul>
+        <p id="community-empty" hidden>등록된 후기가 없습니다.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer">
+    <p id="footer-text">팀 스마트 밀 | 정도경 · 김병준 · 이도현 · 이재희</p>
+  </footer>
+
+  <!-- ===========================================================
+       정기권 QR 팝업 (헤더의 '정기권 QR' 버튼을 누르면 열림)
+       =========================================================== -->
+  <div id="qr-modal" hidden>
+    <div id="qr-modal-bg"></div>
+    <div id="qr-dialog" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+      <button type="button" id="btn-qr-close" aria-label="닫기">✕</button>
+      <h2 id="qr-title">📱 정기권 QR</h2>
+
+      <!-- QR 화면 -->
+      <div id="qr-view-qr">
+        <span id="qr-remain">남은 횟수: 0회</span>
+        <div id="qr-image"></div>
+        <p id="qr-code-text"></p>
+        <p id="qr-timer">유효시간 60초</p>
+        <div id="qr-bar"><div id="qr-bar-fill"></div></div>
+        <p id="qr-help">식당 직원이 이 QR을 스캔하면<br>정기권이 1회 차감됩니다.<br>(QR은 60초마다 새로 바뀌고, 한 번만 쓸 수 있어요)</p>
+        <div class="qr-btn-row">
+          <button type="button" id="btn-qr-scan">📷 직원 스캔 (데모)</button>
+          <button type="button" id="btn-qr-refresh">🔄 QR 새로고침</button>
+        </div>
+      </div>
+
+      <!-- 정기권이 없을 때 -->
+      <div id="qr-view-empty" hidden>
+        <p>남은 정기권이 없어서 QR을 사용할 수 없어요.<br>정기권을 먼저 구매해주세요.</p>
+        <div class="qr-btn-row"><button type="button" id="btn-qr-buy">🎫 정기권 구매하러 가기</button></div>
+      </div>
+
+      <!-- 스캔 성공 -->
+      <div id="qr-view-done" hidden>
+        <div class="qr-check">✅</div>
+        <p id="qr-done-text"></p>
+        <span id="qr-done-remain">남은 횟수: 0회</span>
+        <div class="qr-btn-row">
+          <button type="button" id="btn-qr-next">다음 QR 받기</button>
+          <button type="button" id="btn-qr-rescan">같은 QR 다시 스캔해보기 (중복 차감 테스트)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 차감 알림 -->
+  <div id="qr-toast" role="status" aria-live="polite"></div>
+
+  <!-- 모든 JavaScript는 script.js 한 파일에 있어요 (body 맨 끝에서 불러와야 화면 요소가 먼저 만들어져요) -->
+  <script src="script.js"></script>
+</body>
+</html>
